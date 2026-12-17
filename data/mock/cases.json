@@ -1,0 +1,478 @@
+[
+  {
+    "caseid": "1594",
+    "loct": "Junction of Shantung Street & Thistle Street, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910198310",
+        "displaytxt": "KIL 11295",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "nplancode": "GBP",
+    "deptrefno": "2/4015/25",
+    "propuse": "CR",
+    "bim": "Y",
+    "replydate": "14/07/2026",
+    "decision": "W",
+    "developer1": "Urban Renewal Authority",
+    "developer2": null,
+    "developer3": null,
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 11295-GBP-P001",
+    "devredcas": "Y",
+    "aworks": 1,
+    "ap": "N/A",
+    "attachment": [
+      {
+        "filename": "General Building Plan_KIL11295.ifc",
+        "fileID": "3000"
+      },
+      {
+        "filename": "2D Project Boundary.zip",
+        "fileID": "3001"
+      }
+    ]
+  },
+  {
+    "caseid": "1735",
+    "loct": "Shing Tak Street / Ma Tau Chung Road, Kowloon City, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910172702",
+        "displaytxt": "KIL 11290",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "nplancode": "GBP",
+    "deptrefno": "2/4088/22/(DPU)",
+    "propuse": "CP",
+    "bim": "Y",
+    "replydate": "17/06/2026",
+    "decision": "W",
+    "developer1": "P&T Architects",
+    "developer2": null,
+    "developer3": null,
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 11290-GBP-P001",
+    "devredcas": "Y",
+    "aworks": 1,
+    "ap": "N/A",
+    "attachment": [
+      {
+        "filename": "General Building Plan_KIL11290.ifc",
+        "fileID": "4000"
+      },
+      {
+        "filename": "2D Project Boundary.zip",
+        "fileID": "4001"
+      }
+    ]
+  },
+  {
+    "caseid": "1802",
+    "loct": "Development of Junction of Shantung Street & Thistle Street, Kowloon (resubmission after comments)",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910198310",
+        "displaytxt": "KIL 11295",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "devredcas": "Redevelopment",
+    "nplancode": "GBP",
+    "deptrefno": "2/4015/25",
+    "propuse": "CR",
+    "bim": "Y",
+    "replydate": "05/08/2026",
+    "decision": "W",
+    "developer1": "Urban Renewal Authority",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 11295-GBP-P002",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 180201,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 180202,
+        "filename": "DC202210-DDT-L02-SPS_WB-CV-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 180203,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ]
+  },
+  {
+    "caseid": "1803",
+    "loct": "Proposed Residential Development at Hung Hom Bay Reclamation Area, Hung Hom, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910184471",
+        "displaytxt": "KIL 11302",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "nplancode": "GBP",
+    "deptrefno": "2/4099/26",
+    "propuse": "R",
+    "bim": "Y",
+    "replydate": "20/08/2026",
+    "decision": "W",
+    "developer1": "Sino Land Company Limited",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 11302-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 180301,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 180302,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Development"
+  },
+  {
+    "caseid": "1901",
+    "loct": "Proposed Commercial Development at Wing Hong Street, Cheung Sha Wan, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910191256",
+        "displaytxt": "NKIL 6512",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "nplancode": "GBP",
+    "deptrefno": "2/4100/26",
+    "propuse": "CP",
+    "bim": "Y",
+    "replydate": "21/08/2026",
+    "decision": "W",
+    "developer1": "Hongkong Land (Holdings) Limited",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-NKIL 6512-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190101,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 190102,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Redevelopment"
+  },
+  {
+    "caseid": "1902",
+    "loct": "Proposed Office Development at Hoi Yuen Road, Kwun Tong, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910203318",
+        "displaytxt": "KTIL 912",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "nplancode": "GBP",
+    "deptrefno": "A/B/C 12:3*?",
+    "propuse": "CP",
+    "bim": "Y",
+    "replydate": "22/08/2026",
+    "decision": "W",
+    "developer1": "Swire Properties Limited",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KTIL 912-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190201,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 190202,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Redevelopment"
+  },
+  {
+    "caseid": "1903",
+    "loct": "Redevelopment of Nos. 12-18 Tung Choi Street, Mong Kok, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910177840",
+        "displaytxt": "KIL 8760",
+        "status": "E"
+      }
+    ],
+    "casestat": "In Progress",
+    "nplancode": "GBP",
+    "deptrefno": "2/4101/26",
+    "propuse": "CR",
+    "bim": "Y",
+    "replydate": "23/08/2026",
+    "decision": "W",
+    "developer1": "Urban Renewal Authority",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 8760-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190301,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 190302,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Redevelopment"
+  },
+  {
+    "caseid": "1904",
+    "loct": "Proposed Hotel Development at Tonkin Street West, Sham Shui Po, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910188903",
+        "displaytxt": "NKIL 6498",
+        "status": "E"
+      }
+    ],
+    "casestat": "Rejected",
+    "nplancode": "GBP",
+    "deptrefno": "2/4101/26",
+    "propuse": "H",
+    "bim": "Y",
+    "replydate": "24/08/2026",
+    "decision": "W",
+    "developer1": "Henderson Land Development Company Limited",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-NKIL 6498-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190401,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 190402,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Development"
+  },
+  {
+    "caseid": "1905",
+    "loct": "Proposed Residential Development at Sai Wan Ho Street, Hong Kong Island",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910165527",
+        "displaytxt": "IL 8918",
+        "status": "E"
+      }
+    ],
+    "casestat": "completed",
+    "nplancode": "GBP",
+    "deptrefno": "2/4102/26",
+    "propuse": "R",
+    "bim": "Y",
+    "replydate": "25/08/2026",
+    "decision": "W",
+    "developer1": "New World Development Company Limited",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-HK-IL 8918-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190501,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 190502,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Redevelopment"
+  },
+  {
+    "caseid": "1906",
+    "loct": "Proposed Commercial Development at Kai Tak Area 4B Site 2, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910211764",
+        "displaytxt": "NKIL 6560",
+        "status": "E"
+      }
+    ],
+    "casestat": "",
+    "nplancode": "GBP",
+    "deptrefno": "2/4103/26",
+    "propuse": "CP",
+    "bim": "Y",
+    "replydate": "26/08/2026",
+    "decision": "W",
+    "developer1": "Kai Tak Development Office, CEDD",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-NKIL 6560-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190601,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 190602,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Development"
+  },
+  {
+    "caseid": "1907",
+    "loct": "Proposed Residential Development at Area 56, Tseung Kwan O, New Territories",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910219085",
+        "displaytxt": "TKOTL 133",
+        "status": "E"
+      }
+    ],
+    "nplancode": "GBP",
+    "deptrefno": "2/4104/26",
+    "propuse": "R",
+    "bim": "Y",
+    "replydate": "27/08/2026",
+    "decision": "W",
+    "developer1": "Sun Hung Kai Properties Limited",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-NT-TKOTL 133-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190701,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 190702,
+        "filename": "2D Project Boundary.zip",
+        "type": "Project Boundary"
+      }
+    ],
+    "devredcas": "Development"
+  },
+  {
+    "caseid": "1908",
+    "loct": "Proposed Residential Development at Yuen Long Town Lot, Yuen Long, New Territories",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910226410",
+        "displaytxt": "YLTL 546",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "nplancode": "GBP",
+    "deptrefno": "2/4105/26",
+    "propuse": "R",
+    "bim": "Y",
+    "replydate": "28/08/2026",
+    "decision": "W",
+    "developer1": "Chinachem Group",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-NT-YLTL 546-GBP-P001",
+    "revamped": "Y",
+    "attachment": [
+      {
+        "fileID": 190801,
+        "filename": "CE1314-ACM-C2_BD-VC_WB-AR-M3_N.ifc",
+        "type": "IFC"
+      },
+      {
+        "fileID": 2484,
+        "filename": null,
+        "type": null
+      }
+    ],
+    "devredcas": "Development"
+  },
+  {
+    "caseid": "1909",
+    "loct": "Proposed Industrial Development at Wang Chiu Road, Kowloon Bay, Kowloon",
+    "src": "ESH",
+    "geoRef": [
+      {
+        "type": "LOT",
+        "recid": "1910195532",
+        "displaytxt": "NKIL 6377",
+        "status": "E"
+      }
+    ],
+    "casestat": "Completed",
+    "nplancode": "GBP",
+    "deptrefno": "2/4106/26",
+    "propuse": "I",
+    "bim": "Y",
+    "replydate": "29/08/2026",
+    "decision": "W",
+    "developer1": "Link Asset Management Limited",
+    "opdate": null,
+    "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-NKIL 6377-GBP-P001",
+    "revamped": "Y",
+    "attachment": null,
+    "devredcas": "Redevelopment"
+  }
+]

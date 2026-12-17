@@ -1,0 +1,96 @@
+{
+  "caseid": "1594",
+  "loct": "Development of Junction of Shantung Street & Thistle Street, Kowloon",
+  "src": "ESH",
+  "geoRef": [
+    {
+      "type": "LOT",
+      "recid": "1910198310",
+      "displaytxt": "KIL 11295",
+      "status": "E"
+    }
+  ],
+  "devredcas": "Redevelopment",
+  "casestat": "Completed",
+  "nplancode": "GBP",
+  "deptrefno": "2/4015/25",
+  "propuse": "CR",
+  "bim": "Y",
+  "replydate": "14/07/2026",
+  "decision": "W",
+  "developer1": "Urban Renewal Authority",
+  "opdate": null,
+  "bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 11295-GBP-P001",
+  "revamped": "Y",
+  "folder_structure_template": {
+    "root_name": "BPPS",
+    "sub_folders": [
+      "2_4015_25",
+      "2_4015_25/OP (or BA 14) Stage",
+      "2_4015_25/OP (or BA 14) Stage/General Building Plan IFC",
+      "2_4015_25/OP (or BA 14) Stage/2D Project Boundary"
+    ]
+  },
+  "file_manifest": [
+    {
+      "folio": "FILE-001",
+      "file_name": "General Building Plan_KIL11295.ifc",
+      "file_type": "IFC",
+      "target_path": "2_4015_25/OP (or BA 14) Stage/General Building Plan IFC",
+      "checksum": {
+        "algorithm": "SHA-256",
+        "hash": "32E297DA7A224D2DC4EDFAE0D12576B94F87BCDEDE303D627FDDF5ED02C1D694"
+      }
+    },
+    {
+      "folio": "FILE-002",
+      "file_name": "2D Project Boundary.shp",
+      "file_type": "SHP",
+      "target_path": "2_4015_25/OP (or BA 14) Stage/2D Project Boundary",
+      "checksum": {
+        "algorithm": "SHA-256",
+        "hash": "8449202D02E4C6591BED61F235295BEC2852182091D30C7B99AF1AA8F99A1057"
+      }
+    },
+    {
+      "folio": "FILE-003",
+      "file_name": "2D Project Boundary.shx",
+      "file_type": "SHX",
+      "target_path": "2_4015_25/OP (or BA 14) Stage/2D Project Boundary",
+      "checksum": {
+        "algorithm": "SHA-256",
+        "hash": "8ED94A2333910B643D08651098876FA01628F1A0861C3E375DF9FC932DCD7E13"
+      }
+    },
+    {
+      "folio": "FILE-004",
+      "file_name": "2D Project Boundary.dbf",
+      "file_type": "DBF",
+      "target_path": "2_4015_25/OP (or BA 14) Stage/2D Project Boundary",
+      "checksum": {
+        "algorithm": "SHA-256",
+        "hash": "7AC4A112330055A63D8FD11A903179FE7D4EC38E369881C904E7C5F619321347"
+      }
+    },
+    {
+      "folio": "FILE-005",
+      "file_name": "2D Project Boundary.prj",
+      "file_type": "PRJ",
+      "target_path": "2_4015_25/OP (or BA 14) Stage/2D Project Boundary",
+      "checksum": {
+        "algorithm": "SHA-256",
+        "hash": "B5FBCBC029195E44F01AEF5E938D6087311C38F9EBB1EB9DAA590836659A315D"
+      }
+    },
+    {
+      "folio": "FILE-006",
+      "file_name": "2D Project Boundary.cpg",
+      "file_type": "CPG",
+      "target_path": "2_4015_25/OP (or BA 14) Stage/2D Project Boundary",
+      "checksum": {
+        "algorithm": "SHA-256",
+        "hash": "3AD3031F5503A4404AF825262EE8232CC04D4EA6683D42C5DD0A2F2A27AC9824"
+      }
+    }
+  ]
+}

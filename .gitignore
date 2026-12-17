@@ -1,0 +1,4 @@
+/node_modules
+*.log
+/dist
+/data/20261002_Sample Data.zip

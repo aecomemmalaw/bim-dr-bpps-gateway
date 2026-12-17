@@ -1,0 +1,19 @@
+{
+  "name": "bim-dr-bpps-gateway",
+  "version": "1.1.0",
+  "private": true,
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --use-system-ca src/server.js",
+    "dev": "node --watch --use-system-ca src/server.js",
+    "zip": "node scripts/pack.js --full",
+    "pack": "node scripts/pack.js",
+    "start:mock": "node --use-system-ca -e \"process.env.GATEWAY_MOCK='true';require('./src/server.js')\"",
+    "mock:prepare": "node scripts/prepare-mock.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
