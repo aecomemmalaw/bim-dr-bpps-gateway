@@ -133,6 +133,8 @@ For each `bpps.gbdr.interface.prototype.*.json` the script:
 
 ZIP samples are extracted once to `data/mock/samples/<zip name>/`. Delete that folder to extract a changed ZIP again. `data/mock/files` holds the built boundary ZIPs and is rebuilt on every run. ZIPs without a prototype JSON are skipped, and `data/sample_ifc` is not scanned for cases.
 
+IFC files over 100MB are committed as a ZIP holding just that IFC (`<name>.zip` next to where `<name>.ifc` belongs), because GitHub refuses larger files. `npm run mock:prepare` extracts each one in place when the `.ifc` is missing, so run it once after cloning. The extracted `.ifc` files are git-ignored. Folders already in `data/mock/samples` are used even when their sample ZIP is not in `data/`.
+
 Hand-made cases go in `data/mock/cases.extra.json`: `cases` holds the records and `files` maps each `fileID` to a file under `data/`. Use it for cases the samples don't cover, like 1802 and 1803 below. Don't edit `cases.json` or `files.json` by hand, because the next run overwrites them.
 
 ### Responses

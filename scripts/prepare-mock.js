@@ -12,7 +12,10 @@
 // Hand-made cases in data/mock/cases.extra.json are merged in.
 //
 // ZIP samples are extracted once to data/mock/samples/<zip name>/ (existing files are kept; delete that
-// folder to extract again). data/mock/files is rebuilt on every run. Run: npm run mock:prepare
+// folder to extract again); folders already in that cache are used even when their ZIP is gone.
+// Large IFC files are kept in Git as "<name>.zip" holding just "<name>.ifc" (GitHub refuses files over
+// 100MB). Each such ZIP is extracted next to itself when the IFC is missing, and is never an attachment.
+// data/mock/files is rebuilt on every run. Run: npm run mock:prepare
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
@@ -53,7 +56,21 @@ function dataRelative(file) {
   return path.relative(DATA, file).split(path.sep).join('/');
 }
 
-/** Extracts ZIP samples under data/ and returns the folders of all prototype JSON files. */
+/** Entry names of a ZIP, or null when tar cannot read it. */
+function zipEntries(zip) {
+  const listing = spawnSync(TAR, ['-t', '-f', zip], { encoding: 'utf8' });
+  return listing.status === 0 ? listing.stdout.split(/\r?\n/).filter(Boolean) : null;
+}
+
+/** The IFC name when a ZIP holds exactly one IFC at its root (a packed IFC), else null. */
+function packedIfcName(entries) {
+  if (!entries || entries.length !== 1) return null;
+  const [name] = entries;
+  if (/[\\/]/.test(name) || name.startsWith('.')) return null;
+  return path.extname(name).toLowerCase() === '.ifc' ? name : null;
+}
+
+/** Extracts ZIP samples under data/ and returns all prototype JSON files, cached samples included. */
 function findSamples() {
   const prototypes = [];
   const zips = [];
@@ -62,28 +79,48 @@ function findSamples() {
     else if (path.extname(file).toLowerCase() === '.zip') zips.push(file);
   }, SKIP_DIRS);
   for (const zip of zips) {
-    const target = path.join(SAMPLES_CACHE, path.basename(zip, path.extname(zip)));
-    const listing = spawnSync(TAR, ['-t', '-f', zip], { encoding: 'utf8' });
-    if (listing.status !== 0 || !listing.stdout.split(/\r?\n/).some((name) => PROTOTYPE.test(path.posix.basename(name)))) {
+    const entries = zipEntries(zip);
+    if (packedIfcName(entries)) continue;
+    if (!entries || !entries.some((name) => PROTOTYPE.test(path.posix.basename(name)))) {
       process.stdout.write(`skipped ${dataRelative(zip)}: no ${'bpps.gbdr.interface.prototype.*.json'} inside\n`);
       continue;
     }
+    const target = path.join(SAMPLES_CACHE, path.basename(zip, path.extname(zip)));
     fs.mkdirSync(target, { recursive: true });
     tar(['-x', '-k', '-f', zip], target);
-    walk(target, (file) => {
+  }
+  if (fs.existsSync(SAMPLES_CACHE)) {
+    walk(SAMPLES_CACHE, (file) => {
       if (PROTOTYPE.test(path.basename(file))) prototypes.push(file);
     });
   }
   return prototypes;
 }
 
-function listAttachmentSources(sampleDir) {
+/** Extracts each packed IFC ZIP under data/ next to itself when its IFC is missing; returns those ZIPs. */
+function unpackIfcZips() {
+  const packed = new Set();
+  walk(DATA, (zip) => {
+    if (path.extname(zip).toLowerCase() !== '.zip') return;
+    const name = packedIfcName(zipEntries(zip));
+    if (!name) return;
+    packed.add(zip);
+    const ifc = path.join(path.dirname(zip), name);
+    if (fs.existsSync(ifc)) return;
+    tar(['-x', '-k', '-f', zip], path.dirname(zip));
+    if (!fs.existsSync(ifc)) throw new Error(`${dataRelative(zip)}: extracting ${name} failed`);
+    process.stdout.write(`unpacked ${dataRelative(ifc)}\n`);
+  }, new Set(['node_modules']));
+  return packed;
+}
+
+function listAttachmentSources(sampleDir, packed) {
   const bpps = path.join(sampleDir, 'BPPS');
   if (!fs.existsSync(bpps)) throw new Error(`${dataRelative(sampleDir)} has no BPPS folder`);
   const byFolder = new Map();
   walk(bpps, (file) => {
     const folder = path.dirname(file);
-    byFolder.set(folder, [...(byFolder.get(folder) || []), file]);
+    if (!packed.has(file)) byFolder.set(folder, [...(byFolder.get(folder) || []), file]);
   });
   const ifc = [];
   const boundaries = [];
@@ -118,12 +155,12 @@ function attachmentType(file) {
 }
 
 /** One getcases record with its attachment list, and the fileID -> file map for /filesretrieve. */
-function buildSampleCase(prototypeFile) {
+function buildSampleCase(prototypeFile, packed) {
   const record = JSON.parse(fs.readFileSync(prototypeFile, 'utf8'));
   const caseId = Number(record.caseid);
   if (!Number.isInteger(caseId) || caseId < 1 || caseId * 100 + 99 > MAX_SQL_INT)
     throw new Error(`${dataRelative(prototypeFile)}: caseid must be a whole number up to ${Math.floor(MAX_SQL_INT / 100)}`);
-  const sources = listAttachmentSources(path.dirname(prototypeFile));
+  const sources = listAttachmentSources(path.dirname(prototypeFile), packed);
   const entries = [
     ...sources.ifc.map((file) => ({ name: path.basename(file), file })),
     ...sources.boundaries.map((boundary) => buildBoundaryZip(caseId, boundary)),
@@ -219,9 +256,11 @@ function checkFiles(cases, files) {
 function main() {
   fs.rmSync(BUILT, { recursive: true, force: true });
   fs.mkdirSync(BUILT, { recursive: true });
+  const prototypes = findSamples();
+  const packed = unpackIfcZips();
   const clientCases = buildClientCases();
   const clientIds = new Set(clientCases.map((sample) => String(sample.record.caseid)));
-  const zipSamples = findSamples().map(buildSampleCase).filter((sample) => !clientIds.has(String(sample.record.caseid)));
+  const zipSamples = prototypes.map((file) => buildSampleCase(file, packed)).filter((sample) => !clientIds.has(String(sample.record.caseid)));
   const samples = [...clientCases, ...zipSamples];
   const { cases, files } = merge(samples, readExtra());
   checkFiles(cases, files);
@@ -238,10 +277,14 @@ function main() {
   process.stdout.write(`${cases.length} cases (${samples.length} from samples)\n`);
 }
 
-try {
-  main();
-} catch (err) {
-  process.stderr.write(`mock:prepare failed: ${err.message}
+if (require.main === module) {
+  try {
+    main();
+  } catch (err) {
+    process.stderr.write(`mock:prepare failed: ${err.message}
 `);
-  process.exitCode = 1;
+    process.exitCode = 1;
+  }
 }
+
+module.exports = { packedIfcName };
