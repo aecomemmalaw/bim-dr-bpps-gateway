@@ -1,0 +1,28 @@
+// Packs the app, config and mock data into dist/<name>-<version>-deploy.zip. Run: npm run pack
+// With --full (npm run zip) it also packs scripts/ and all of data/, into dist/<name>-<version>.zip.
+// Uses Windows' own tar.exe (bsdtar) because Git Bash's GNU tar ignores -a and writes a plain tar named .zip.
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+
+const ROOT = path.join(__dirname, '..');
+const TAR = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\Windows', 'System32', 'tar.exe') : 'bsdtar';
+const FULL = process.argv.includes('--full');
+const INCLUDE = ['src', 'config.json', 'package.json', 'package-lock.json', 'README.md', 'data', ...(FULL ? ['scripts'] : [])];
+const EXCLUDE = FULL ? [] : ['data/20261002_Sample Data.zip', 'data/mock/samples'];
+
+const { version, name } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+const target = path.join('dist', `${name}-${version}${FULL ? '' : '-deploy'}.zip`);
+fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
+fs.rmSync(path.join(ROOT, target), { force: true });
+
+const run = (args) => spawnSync(TAR, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+const created = run(['-a', '-c', '-f', target, ...EXCLUDE.map((item) => `--exclude=${item}`), ...INCLUDE]);
+if (created.error || created.status !== 0) throw created.error || new Error(`tar failed with status ${created.status}`);
+
+const header = Buffer.alloc(4);
+const fd = fs.openSync(path.join(ROOT, target), 'r');
+fs.readSync(fd, header, 0, 4, 0);
+fs.closeSync(fd);
+if (header.toString('latin1', 0, 2) !== 'PK') throw new Error(`${target} is not a ZIP file`);
+process.stdout.write(`${target} (${(fs.statSync(path.join(ROOT, target)).size / 1048576).toFixed(0)} MB)\n`);

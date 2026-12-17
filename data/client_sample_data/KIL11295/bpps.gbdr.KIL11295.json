@@ -1,0 +1,39 @@
+
+{
+	"caseid": "1594",
+	"loct": "Junction of Shantung Street & Thistle Street, Kowloon",
+	"src": "ESH",
+	"geoRef": [
+		{
+		  "type": "LOT",
+		  "recid": "1910198310",
+		  "displaytxt": "KIL 11295",
+		  "status": "E"
+		}
+	],
+	"casestat": "Completed",
+	"nplancode": "GBP",
+	"deptrefno": "2/4015/25",
+	"propuse": "CR",
+	"bim": "Y",
+	"replydate": "14/07/2026",
+	"decision": "W",
+	"developer1": "Urban Renewal Authority",
+	"developer2": null,
+	"developer3": null,
+	"opdate": null,
+	"bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 11295-GBP-P001",
+	"devredcas": "Y",
+	"aworks": 1,
+	"ap": "N/A",	
+	"attachment": [
+		{
+			"filename": "General Building Plan_KIL11295.ifc",
+			"fileID": "3000"
+		},
+		{
+			"filename": "2D Project Boundary.zip",
+			"fileID": "3001"
+		},
+	]
+}

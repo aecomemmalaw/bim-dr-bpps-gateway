@@ -1,0 +1,39 @@
+
+{
+	"caseid": "1735",
+	"loct": "Shing Tak Street / Ma Tau Chung Road, Kowloon City, Kowloon",
+	"src": "ESH",
+	"geoRef": [
+		{
+		  "type": "LOT",
+		  "recid": "1910172702",
+		  "displaytxt": "KIL 11290",
+		  "status": "E"
+		}
+	],
+	"casestat": "Completed",
+	"nplancode": "GBP",
+	"deptrefno": "2/4088/22/(DPU)",
+	"propuse": "CP",
+	"bim": "Y",
+	"replydate": "17/06/2026",
+	"decision": "W",
+	"developer1": "P&T Architects",
+	"developer2": null,
+	"developer3": null,
+	"opdate": null,
+	"bpfileref": "LANDSD LAO/DCS-BPU-009-KW-KIL 11290-GBP-P001",
+	"devredcas": "Y",
+	"aworks": 1,
+	"ap": "N/A",	
+	"attachment": [
+		{
+			"filename": "General Building Plan_KIL11290.ifc",
+			"fileID": "4000"
+		},
+		{
+			"filename": "2D Project Boundary.zip",
+			"fileID": "4001"
+		},
+	]
+}

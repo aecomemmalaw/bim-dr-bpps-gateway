@@ -1,0 +1,31 @@
+{
+  "targetDomain": "https://bpps-dev.landsd.hksarg/api/gbdr_api/v1/",
+  "port": 41223,
+  "timeOffsetSeconds": "auto",
+  "requestTimeoutMs": 120000,
+  "apis": {
+    "getcases": {
+      "apiId": "API-GBDR0001",
+      "secretEnv": "BPPS_API_SECRET"
+    },
+    "updatecases": {
+      "apiId": "API-GBDR0002",
+      "secretEnv": "BPPS_API_SECRET"
+    },
+    "filesretrieve": {
+      "apiId": "API-GBDR0003",
+      "secretEnv": "BPPS_API_SECRET"
+    }
+  },
+  "mock": {
+    "enabled": false
+  },
+  "trace": {
+    "enabled": true,
+    "maxBodyChars": 500
+  },
+  "log": {
+    "level": "info",
+    "retentionDays": 30
+  }
+}
