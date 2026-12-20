@@ -1,5 +1,7 @@
-// Packs the app, config and mock data into dist/<name>-<version>-deploy.zip. Run: npm run pack
-// With --full (npm run zip) it also packs scripts/ and all of data/, into dist/<name>-<version>.zip.
+// Packs the app, scripts, config and mock data into dist/<name>-<version>-deploy.zip. Run: npm run pack
+// scripts/ and data/mock/samples are needed on the server: npm run mock:prepare unpacks the zipped IFCs
+// and rebuilds the mock cases from the samples cache.
+// With --full (npm run zip) it also packs the raw sample ZIP, into dist/<name>-<version>.zip.
 // Uses Windows' own tar.exe (bsdtar) because Git Bash's GNU tar ignores -a and writes a plain tar named .zip.
 const fs = require('fs');
 const path = require('path');
@@ -8,8 +10,8 @@ const { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const TAR = process.platform === 'win32' ? path.join(process.env.SystemRoot || 'C:\Windows', 'System32', 'tar.exe') : 'bsdtar';
 const FULL = process.argv.includes('--full');
-const INCLUDE = ['src', 'config.json', 'package.json', 'package-lock.json', 'README.md', 'data', ...(FULL ? ['scripts'] : [])];
-const EXCLUDE = FULL ? [] : ['data/20261002_Sample Data.zip', 'data/mock/samples'];
+const INCLUDE = ['src', 'scripts', 'config.json', 'package.json', 'package-lock.json', 'README.md', 'data'];
+const EXCLUDE = FULL ? [] : ['data/20261002_Sample Data.zip'];
 
 const { version, name } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const target = path.join('dist', `${name}-${version}${FULL ? '' : '-deploy'}.zip`);
