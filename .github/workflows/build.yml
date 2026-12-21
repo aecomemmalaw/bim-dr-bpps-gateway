@@ -58,7 +58,7 @@ jobs:
           version=$(node -p "require('./package.json').version")
           echo "zip=dist/bim-dr-bpps-gateway-${version}-deploy.zip" >> "$GITHUB_OUTPUT"
           echo "name=bim-dr-bpps-gateway-${version}-${GITHUB_REF_NAME}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.pack.outputs.name }}
           path: ${{ steps.pack.outputs.zip }}
