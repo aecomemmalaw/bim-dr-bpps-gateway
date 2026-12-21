@@ -1,0 +1,53 @@
+# Sample requests for the client sample data (data/client_sample_data).
+# Open in VS Code with the REST Client extension and click "Send Request", or use client-samples.cmd.
+# Works against the gateway in both modes: mock (npm run start:mock) and proxy to BPPS (npm start).
+#
+#   caseid  lot        replydate   fileID  file
+#   1735    KIL 11290  17/06/2026  4000    General Building Plan_KIL11290.ifc
+#                                  4001    2D Project Boundary.zip
+#   1594    KIL 11295  14/07/2026  3000    General Building Plan_KIL11295.ifc
+#                                  3001    2D Project Boundary.zip
+
+@gateway = http://localhost:41223
+
+### getcases: both client cases (reply dates 17/06/2026 and 14/07/2026)
+POST {{gateway}}/getcases
+Content-Type: application/json
+
+{"startCaseReplyDate":"2026-06-17","endCaseReplyDate":"2026-07-14"}
+
+### getcases: KIL 11290 only (case 1735)
+POST {{gateway}}/getcases
+Content-Type: application/json
+
+{"startCaseReplyDate":"2026-06-17","endCaseReplyDate":"2026-06-17"}
+
+### getcases: KIL 11295 only (case 1594)
+POST {{gateway}}/getcases
+Content-Type: application/json
+
+{"startCaseReplyDate":"2026-07-14","endCaseReplyDate":"2026-07-14"}
+
+### filesretrieve: KIL 11290 IFC
+POST {{gateway}}/filesretrieve
+Content-Type: application/json
+
+{"fileID":"4000"}
+
+### filesretrieve: KIL 11290 project boundary
+POST {{gateway}}/filesretrieve
+Content-Type: application/json
+
+{"fileID":"4001"}
+
+### filesretrieve: KIL 11295 IFC
+POST {{gateway}}/filesretrieve
+Content-Type: application/json
+
+{"fileID":"3000"}
+
+### filesretrieve: KIL 11295 project boundary
+POST {{gateway}}/filesretrieve
+Content-Type: application/json
+
+{"fileID":"3001"}

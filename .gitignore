@@ -4,3 +4,4 @@
 /data/20261002_Sample Data.zip
 # IFCs unpacked from their committed ZIPs by npm run mock:prepare
 /data/**/*.ifc
+/requests/out

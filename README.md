@@ -47,6 +47,23 @@ npm start
 
 At startup the console shows the endpoints and the clock difference with the remote server, for example `server clock: this machine is 1467s ahead of bpps-dev.landsd.hksarg; offset -1467s applied`.
 
+### Check the server first
+
+```powershell
+npm run check:connectivity            # proxy mode
+npm run check:connectivity -- --mock  # mock mode (also when GATEWAY_MOCK=true or mock.enabled)
+```
+
+It prints `OK`, `WARN` or `FAIL` for each thing the gateway relies on, and exits with 1 when any check fails:
+
+- `config.json` settings, with the same rules the gateway applies at startup.
+- Each secret variable named in `apis` (only its length is shown), and which `GATEWAY_*`, `NODE_EXTRA_CA_CERTS` and proxy variables are set.
+- The `logs` folder is writable, and the port is free. A port in use is a warning, because the gateway may already be running.
+- Proxy mode: the target host resolves, answers over HTTP(S) with the system certificates, and how far its clock is from this machine.
+- Mock mode: `data/mock/cases.json` and `files.json` load and every mapped file exists, and `tar.exe` is there for `npm run mock:prepare`.
+
+It sends no signed request, so a wrong secret only shows up on the first real call.
+
 ## Docker
 
 Use this when the server allows Docker only. `npm ci` runs inside the image build.

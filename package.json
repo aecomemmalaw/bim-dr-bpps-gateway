@@ -10,6 +10,7 @@
     "pack": "node scripts/pack.js",
     "start:mock": "node --use-system-ca -e \"process.env.GATEWAY_MOCK='true';require('./src/server.js')\"",
     "mock:prepare": "node scripts/prepare-mock.js",
+    "check:connectivity": "node --use-system-ca scripts/check-connectivity.js",
     "test": "node --test \"test/**/*.test.js\""
   },
   "dependencies": {
