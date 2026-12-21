@@ -8,6 +8,7 @@
     "dev": "node --watch --use-system-ca src/server.js",
     "zip": "node scripts/pack.js --full",
     "pack": "node scripts/pack.js",
+    "pack:client": "node scripts/pack.js --client",
     "start:mock": "node --use-system-ca -e \"process.env.GATEWAY_MOCK='true';require('./src/server.js')\"",
     "mock:prepare": "node scripts/prepare-mock.js",
     "check:connectivity": "node --use-system-ca scripts/check-connectivity.js",

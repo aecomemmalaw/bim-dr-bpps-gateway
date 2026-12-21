@@ -47,6 +47,10 @@ npm start
 
 At startup the console shows the endpoints and the clock difference with the remote server, for example `server clock: this machine is 1467s ahead of bpps-dev.landsd.hksarg; offset -1467s applied`.
 
+### Deployment zips
+
+`npm run pack` builds `dist/<name>-<version>-deploy.zip` with all mock data. `npm run pack:client` builds `dist/<name>-<version>-client.zip`, whose `data/` holds only `client_sample_data`, so mock mode serves just the client cases (1594 and 1735). Both are also built by GitHub Actions on every push to `main` and `dev` (Actions > Build > the run > Artifacts). On the server, unzip one, then run `npm install` and `npm run mock:prepare`.
+
 ### Check the server first
 
 ```powershell

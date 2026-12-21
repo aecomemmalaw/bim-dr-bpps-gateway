@@ -50,19 +50,29 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '26'
-      - name: Build zip
+      - name: Build zips
         id: pack
         shell: bash
         run: |
           npm run pack
+          npm run pack:client
           version=$(node -p "require('./package.json').version")
-          echo "zip=dist/bim-dr-bpps-gateway-${version}-deploy.zip" >> "$GITHUB_OUTPUT"
+          echo "dist=dist/bim-dr-bpps-gateway-${version}" >> "$GITHUB_OUTPUT"
           echo "name=bim-dr-bpps-gateway-${version}-${GITHUB_REF_NAME}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v6
+      # Already zips: do not compress again.
+      - name: Upload deploy zip (all mock data)
+        uses: actions/upload-artifact@v6
         with:
-          name: ${{ steps.pack.outputs.name }}
-          path: ${{ steps.pack.outputs.zip }}
-          # Already a zip: do not compress again.
+          name: ${{ steps.pack.outputs.name }}-deploy
+          path: ${{ steps.pack.outputs.dist }}-deploy.zip
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
+      - name: Upload client zip (client sample data only)
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.pack.outputs.name }}-client
+          path: ${{ steps.pack.outputs.dist }}-client.zip
           compression-level: 0
           retention-days: 30
           if-no-files-found: error
